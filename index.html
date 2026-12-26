@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RAJPUT EMPIRE – ROYAL GAMING</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#08050f">
+<meta name="claude:search" content="Rajput Empire, Royal Gaming: a fantasy kingdom browser game portal in black, purple and gold. Play five mini games such as snake, memory match and tic-tac-toe, collect virtual points and redeem demo-only rewards.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;900&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08050f;--card:#160d29;--purple:#6b2fbf;--gold:#f2c14e;--text:#f3ecff;--mute:#b4a6cf}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+header{top:env(safe-area-inset-top,0px)!important}
+body{background:var(--bg);color:var(--text);font-family:Nunito,system-ui,sans-serif;line-height:1.6}
+h1,h2,h3,.logo{font-family:Cinzel,Georgia,serif;line-height:1.25}
+h2{color:var(--gold);margin:28px 0 14px}
+header{position:sticky;top:0;z-index:5;background:#0d0719ee;border-bottom:2px solid var(--gold);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 16px}
+.logo{color:var(--gold);font-weight:900;cursor:pointer;background:none;border:0;font-size:1.1rem}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav button,footer button{background:none;border:0;color:var(--text);padding:8px 10px;cursor:pointer;font:inherit}
+nav button:hover,footer button:hover{color:var(--gold)}
+#menu{display:none}
+main{max-width:1100px;margin:auto;padding:16px;min-height:70vh}
+.hero{position:relative;overflow:hidden;text-align:center;padding:50px 16px 150px;border:1px solid var(--gold);border-radius:180px 180px 14px 14px;background:linear-gradient(#12062b,#4b1d8c 70%,#8a4bd1)}
+.hero h1{font-size:clamp(2rem,8vw,4rem);color:var(--gold);text-shadow:0 0 25px #f2c14e88}
+.hero svg{position:absolute;bottom:0;left:0;width:100%;height:140px}
+.moon{position:absolute;right:14%;top:30px;width:44px;height:44px;border-radius:50%;background:#fdf0c4;box-shadow:0 0 40px #fdf0c4;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(12px)}}
+@keyframes glow{50%{box-shadow:0 0 22px var(--gold)}}
+.btn{background:linear-gradient(#ffdc7d,#d99a22);color:#1c0d00;border:0;border-radius:8px;padding:10px 18px;font-weight:700;cursor:pointer;margin:4px;font-family:inherit;font-size:1rem}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 18px var(--gold)}
+.hero .btn{animation:glow 2.5s infinite}
+.alt{background:var(--purple);color:#fff}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid #4c2b80;border-radius:12px;padding:16px;transition:.2s;overflow-wrap:anywhere}
+.card:hover{border-color:var(--gold)}
+.thumb{font-size:64px;text-align:center;border-radius:80px 80px 8px 8px;background:radial-gradient(circle,#7d3fd6,#1d0b3a);margin-bottom:8px}
+.tag{color:var(--gold);font-size:.85rem}
+input,select,textarea{width:100%;padding:11px;margin:5px 0;border-radius:8px;border:1px solid #5a3a92;background:#0e0820;color:var(--text);font:inherit}
+.form{max-width:440px;margin:20px auto}
+.stat{font-size:2rem;color:var(--gold);font-family:Cinzel,serif}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #35205c;text-align:left}
+.demo{background:#c0264b;color:#fff;border-radius:5px;padding:2px 8px;font-size:.75rem;font-weight:700}
+#modal{position:fixed;inset:0;background:#000d;z-index:9;display:none;overflow:auto;padding:14px}
+#box{max-width:460px;margin:auto;text-align:center}
+.spin{width:60px;height:60px;border:6px solid #47257a;border-top-color:var(--gold);border-radius:50%;margin:40px auto;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.board{display:grid;gap:6px;margin:12px auto;max-width:320px}
+.cell{aspect-ratio:1;font-size:2rem;background:#2a1650;color:var(--gold);border:1px solid var(--gold);border-radius:8px;cursor:pointer}
+canvas{width:100%;max-width:320px;border:2px solid var(--gold);background:#0e0820;touch-action:none}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1c0d00;padding:10px 18px;border-radius:8px;font-weight:700;z-index:20;display:none;max-width:90%}
+.av{width:72px;height:72px;border-radius:50%;object-fit:cover;font-size:48px;text-align:center;background:var(--purple);display:inline-block;line-height:72px}
+footer{text-align:center;border-top:2px solid var(--gold);padding:20px;color:var(--mute)}
+@media(max-width:760px){#menu{display:block}nav{display:none;width:100%;flex-direction:column}nav.open{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<button class="logo" onclick="go('home')">👑 RAJPUT EMPIRE</button>
+<button id="menu" class="btn" aria-label="Menu" onclick="nav.classList.toggle('open')">☰</button>
+<nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<footer>
+<div id="foot"></div>
+<div id="social"></div>
+<p>© RAJPUT EMPIRE – Royal Gaming. Demo site: points and rewards have no money value.</p>
+</footer>
+<div id="modal"><div id="box" class="card"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+/* ===== EDIT YOUR DETAILS HERE ===== */
+const CONFIG={
+ email:"your-email@example.com",
+ social:{"📘 Facebook":"","📸 Instagram":"","▶️ YouTube":"","✈️ Telegram":""}, // paste your links inside ""
+ dailyBonus:50,
+ apps:[ // अपने ऐप यहाँ बदलें या नई लाइन जोड़ें
+  {icon:"📱",name:"Rajput Empire App",desc:"Our companion app is coming soon.",link:""}
+ ],
+ partnerApp:{name:"",link:""} // पार्टनर ऐप का नाम और https:// डाउनलोड लिंक यहाँ डालें
+};
+/* ================================== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=()=>new Date().toLocaleDateString();
+const ENGINES={
+ tap:["Dragon Strike","🐉","Action","Hit the dragon as many times as you can in 15 seconds.","Tap the dragon. It moves after each hit."],
+ memory:["Royal Memory","🃏","Puzzle","Match all the pairs of royal treasures.","Tap two cards to find a matching pair."],
+ ttt:["Castle Tic-Tac-Toe","🏰","Strategy","Defend your castle against the computer.","You are ⚔️. Get three in a row."],
+ snake:["Royal Serpent","🐍","Arcade","Guide the serpent and collect gems.","Use arrow keys, swipe, or the buttons. Avoid walls and yourself."],
+ math:["Wizard Maths","🧙","Brain","Solve sums before the spell fades.","Pick the right answer. You have 30 seconds."]
+};
+const fresh=()=>({
+ games:Object.keys(ENGINES).map((k,i)=>({id:i+1,engine:k,title:ENGINES[k][0],icon:ENGINES[k][1],cat:ENGINES[k][2],desc:ENGINES[k][3],how:ENGINES[k][4],plays:0,best:0})),
+ users:[["Arjun","🦁",420],["Priya","🦅",610],["Veer","🐯",275]].map(a=>({name:a[0],av:a[1],pts:a[2],pass:null,hist:[["Sample starting points",a[2],today()]],red:[],last:""})),
+ rewards:[{id:1,title:"Golden Crown Badge",icon:"👑",cost:100},{id:2,title:"Royal Avatar Frame",icon:"🖼️",cost:250},{id:3,title:"Sample Gift Card",icon:"🎁",cost:500}],
+ me:null,admin:null,messages:[]
+});
+let db;try{db=JSON.parse(localStorage.getItem('rajput'))}catch(e){}
+db=db||fresh();
+let isAdmin=false,page='home',query='',cat='All',timers=[],keyHandler=null;
+const save=()=>{try{localStorage.setItem('rajput',JSON.stringify(db))}catch(e){toast('Storage is full or blocked. Changes may not be saved.')}};
+const me=()=>db.users.find(u=>u.name===db.me);
+let tt;function toast(m){$('toast').textContent=m;$('toast').style.display='block';clearTimeout(tt);tt=setTimeout(()=>$('toast').style.display='none',2800)}
+async function hash(s){
+ if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rajput:'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+ let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return 'x'+h;
+}
+function award(u,pts,why){u.pts+=pts;u.hist.unshift([why,pts,today()]);u.hist=u.hist.slice(0,50);save()}
+const avatar=u=>u.av.startsWith('data:image/')?`<img class="av" alt="" src="${esc(u.av)}">`:`<span class="av">${esc(u.av)}</span>`;
+const table=rows=>`<div class="card scroll"><table>${rows.length?rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''):'<tr><td>Nothing here yet. Play a game to begin.</td></tr>'}</table></div>`;
+const btn=(t,fn,c='')=>`<button class="btn ${c}" onclick="${fn}">${t}</button>`;
+const gameCards=list=>`<div class="grid">${list.map(g=>`<div class="card"><div class="thumb">${esc(g.icon)}</div><h3>${esc(g.title)}</h3><span class="tag">${esc(g.cat)}</span><p>${esc(g.desc)}</p><p class="tag">How to play: ${esc(g.how)}</p>${btn('▶ Play Now',`play(${g.id})`)}</div>`).join('')||'<p>No games found. Try another search or category.</p>'}</div>`;
+
+const PAGES={
+home(){const u=me(),g=db.games;return `<section class="hero"><div class="moon"></div><h1>ROYAL GAMING</h1><p>Welcome to Rajput Empire. Enter the kingdom, play, and earn demo glory.</p>
+ ${u?btn('My dashboard',"go('account')"):btn('Login',"go('login')")+btn('Sign Up',"go('signup')",'alt')} ${btn('Play games',"go('games')")}
+ <svg viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><path fill="#08050f" d="M0 140V100H30V60L45 30L60 60V90H110V70H120V80H130V70H140V90H165V45L200 5L235 45V90H260V70H270V80H280V70H290V90H340V60L355 30L370 60V100H400V140Z"/><path fill="#f2c14e" d="M42 68h6v12h-6zM196 55h8v18h-8zM352 68h6v12h-6zM188 140v-22q12-18 24 0v22z"/></svg></section>
+ ${appCard()}
+ <h2>Search games</h2><input placeholder="Type a game name and press Enter" onchange="query=this.value;cat='All';go('games')">
+ <h2>Game categories</h2>${[...new Set(g.map(x=>x.cat))].map((c,i)=>btn(esc(c),`pickCat(${i})`,'alt')).join('')}
+ <h2>Featured games</h2>${gameCards(g.slice(0,3))}
+ <h2>Latest games</h2>${gameCards([...g].reverse().slice(0,3))}
+ <h2>Popular games</h2>${gameCards([...g].sort((a,b)=>b.plays-a.plays).slice(0,3))}`},
+games(){const cats=['All',...new Set(db.games.map(x=>x.cat))];return `<h2>All games</h2><input aria-label="Search" placeholder="Search games and press Enter" value="${esc(query)}" onchange="query=this.value;go('games')">
+ ${cats.map((c,i)=>btn(esc(c),`pickCat(${i-1})`,c===cat?'':'alt')).join('')}<br><br>${appCard()}<br>${gameCards(db.games.filter(g=>(cat==='All'||g.cat===cat)&&g.title.toLowerCase().includes(query.toLowerCase())))}`},
+signup(){return authForm('Create your account','Sign Up','signup()','login','I already have an account')},
+login(){return authForm('Login','Login','login()','signup','Create a new account')+`<p style="text-align:center">${btn('Try a sample account','sample()','alt')}</p>`},
+account(){const u=me();if(!u)return PAGES.login();return `<h2>Royal dashboard</h2><div class="card">${avatar(u)}<h3>${esc(u.name)}</h3><p class="stat">${u.pts} points</p>
+ ${btn(u.last===today()?'Bonus claimed today':`Claim daily bonus +${CONFIG.dailyBonus}`,'bonus()')}${btn('Visit reward shop',"go('rewards')",'alt')}${btn('Logout','logout()','alt')}</div>
+ <h2>Edit profile</h2><div class="card"><input id="nick" value="${esc(u.name)}" maxlength="20" aria-label="Username">${btn('Save username','rename()')}<p>Choose a picture:</p>${['🦁','🦅','🐯','🐉','⚔️','👸'].map(a=>btn(a,`setAv('${a}')`,'alt')).join('')}<input type="file" accept="image/*" onchange="upload(this)"></div>
+ <h2>Points history</h2>${table(u.hist.map(h=>[esc(h[0]),(h[1]>0?'+':'')+h[1],h[2]]))}`},
+rewards(){const u=me();return `<h2>Reward shop <span class="demo">DEMO ONLY</span></h2><p>Virtual items for testing. No cash, UPI or real gift codes. ${u?`You have <b>${u.pts}</b> points.`:'Login to redeem.'}</p>
+ <div class="grid">${db.rewards.map(r=>`<div class="card"><div class="thumb">${esc(r.icon)}</div><h3>${esc(r.title)}</h3><span class="demo">DEMO ONLY</span><p class="stat">${r.cost}</p>${btn('Redeem',`redeem(${r.id})`)}</div>`).join('')}</div>
+ <h2>Reward history</h2>${table(u?u.red.map(r=>[esc(r[0])+' <span class="demo">DEMO ONLY</span>',r[1]+' pts',r[2]]):[])}`},
+apps(){return `<h2>Apps</h2><div class="grid">${CONFIG.apps.map(a=>`<div class="card"><div class="thumb">${esc(a.icon)}</div><h3>${esc(a.name)}</h3><p>${esc(a.desc)}</p>${a.link.startsWith('https://')?`<a class="btn" style="display:inline-block;text-decoration:none" href="${esc(a.link)}" target="_blank" rel="noopener">Download App</a>`:btn('Download App',"toast('App link coming soon')")}</div>`).join('')}</div>`},
+partners(){return `<h2>Partnership</h2><p>We welcome game developers, creators and brands to propose ideas. We do not currently list any partners.</p>
+ <div class="grid"><div class="card"><h3>Partner application</h3><input id="pn" placeholder="Partner or company name"><input id="pw" placeholder="Website (https://...)"><input id="pe" placeholder="Email"><textarea id="pm" placeholder="Your proposal"></textarea>${btn('Send application',"send('Partner',['pn','pw','pe','pm'])")}</div>${contact()}</div>`},
+about(){return `<h2>About Rajput Empire</h2><p>Rajput Empire – Royal Gaming is a demo fantasy game portal with free browser games.</p><h2>Our mission</h2><p>To give players a fun, fair and free place to play, with no payments required.</p>
+ <h2>Contact information</h2><p>Email: ${esc(CONFIG.email)}</p>${contact()}
+ <h2>Privacy policy</h2><p>This demo stores your username, a scrambled (hashed) password, profile picture, points and form messages only in your own browser. Nothing is sent to us. Clearing browser data deletes it. Do not enter a real password or sensitive information. Fonts load from Google Fonts, which receives your browser's request.</p>
+ <h2>Terms and conditions</h2><p>This site is for testing and entertainment. Points and rewards are virtual, have no money value and cannot be exchanged or withdrawn. Accounts and data may be reset at any time.</p>`},
+admin(){if(!isAdmin)return `<div class="card form"><h2>Admin demo login</h2><p>${db.admin?'Enter your admin passcode.':'First visit: create an admin passcode (6+ characters).'}</p><input id="ap" type="password" placeholder="Passcode">${btn('Enter','adminLogin()')}</div>`;
+ return `<h2>Admin dashboard</h2><p>${btn('Exit admin',"isAdmin=false;go('home')",'alt')}${btn('Reset demo data','reset(this)','alt')}</p>
+ <div class="grid"><div class="card"><p class="stat">${db.users.length}</p>Users</div><div class="card"><p class="stat">${db.games.length}</p>Games</div><div class="card"><p class="stat">${db.games.reduce((s,g)=>s+g.plays,0)}</p>Total plays</div></div>
+ <h2>Users and points</h2>${table(db.users.map((u,i)=>[esc(u.name),u.pts+' pts',btn('+100',`adjust(${i},100)`)+btn('−100',`adjust(${i},-100)`,'alt')]))}
+ <h2>Game statistics and cards</h2>${table(db.games.map(g=>[esc(g.title),`${g.plays} plays, best ${g.best} pts`,btn('Edit',`edit(${g.id})`)+btn('Remove',`remove('games',${g.id})`,'alt')]))}
+ <div class="card"><h3 id="gh">Add a game</h3><input type="hidden" id="gid"><input id="gt" placeholder="Title"><input id="gc" placeholder="Category"><input id="gd" placeholder="Description"><input id="gi" placeholder="Emoji thumbnail"><select id="ge">${Object.keys(ENGINES).map(k=>`<option value="${k}">Game type: ${ENGINES[k][0]}</option>`).join('')}</select>${btn('Save game','saveGame()')}</div>
+ <h2>Virtual rewards</h2>${table(db.rewards.map(r=>[esc(r.title),r.cost+' pts',btn('Remove',`remove('rewards',${r.id})`,'alt')]))}
+ <div class="card"><input id="rt" placeholder="Reward name"><input id="rc" type="number" placeholder="Cost in points">${btn('Add reward','addReward()')}</div>
+ <h2>Form messages</h2>${table(db.messages.map(m=>[esc(m[0]),m[1].map(esc).join(' | ')]))}`}
+};
+function appCard(){const a=CONFIG.partnerApp,t='📲 Download / Play in App';
+ return `<div class="card" style="text-align:center;margin-top:16px"><h3>${esc(a.name||'Play more games in the app')}</h3><p>${a.link?'Opens the app download page.':'App link coming soon.'}</p>${a.link.startsWith('https://')?`<a class="btn" style="display:inline-block;text-decoration:none" href="${esc(a.link)}" target="_blank" rel="noopener">${t}</a>`:btn(t,"toast('App link coming soon')")}</div>`}
+const authForm=(h,label,fn,other,ot)=>`<div class="card form"><h2>${h}</h2><input id="un" placeholder="Username" maxlength="20" autocomplete="username"><input id="up" type="password" placeholder="Password (6+ characters)">${btn(label,fn)}${btn(ot,`go('${other}')`,'alt')}<p class="tag">Demo only. Do not reuse a real password.</p></div>`;
+const contact=()=>`<div class="card"><h3>Contact us</h3><input id="cn" placeholder="Your name"><input id="ce" placeholder="Email"><textarea id="cm" placeholder="Message"></textarea>${btn('Send message',"send('Contact',['cn','ce','cm'])")}</div>`;
+
+function go(p){page=p;$('nav').classList.remove('open');
+ const links=[['home','Home'],['games','Games'],['rewards','Rewards'],['apps','Apps'],['partners','Partnership'],['about','About Us'],[me()?'account':'login',me()?'My Profile':'Login'],['admin','Admin']];
+ $('nav').innerHTML=links.map(l=>`<button onclick="go('${l[0]}')">${l[1]}</button>`).join('');
+ $('app').innerHTML=PAGES[p]();scrollTo(0,0)}
+function pickCat(i){const c=[...new Set(db.games.map(x=>x.cat))];cat=i<0?'All':c[i];query='';go('games')}
+async function signup(){const n=$('un').value.trim(),p=$('up').value;
+ if(n.length<3||p.length<6)return toast('Username needs 3+ and password 6+ characters.');
+ if(db.users.some(u=>u.name.toLowerCase()===n.toLowerCase()))return toast('That username is taken.');
+ db.users.push({name:n,av:'🦁',pts:0,pass:await hash(p),hist:[],red:[],last:''});db.me=n;award(me(),100,'Welcome bonus');go('account')}
+async function login(){const n=$('un').value.trim().toLowerCase(),h=await hash($('up').value),u=db.users.find(x=>x.name.toLowerCase()===n);
+ if(!u||u.pass!==h)return toast('Wrong username or password.');db.me=u.name;save();go('account')}
+function sample(){db.me=db.users[0].name;save();go('account')}
+function logout(){db.me=null;save();go('home')}
+function bonus(){const u=me();if(u.last===today())return toast('Come back tomorrow.');u.last=today();award(u,CONFIG.dailyBonus,'Daily login bonus');go('account')}
+function rename(){const n=$('nick').value.trim(),u=me();if(n.length<3||db.users.some(x=>x!==u&&x.name.toLowerCase()===n.toLowerCase()))return toast('Choose a different username (3+ characters).');u.name=db.me=n;save();go('account');toast('Username saved')}
+function setAv(a){me().av=a;save();go('account')}
+function upload(input){const f=input.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const s=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,96,96);setAv(c.toDataURL('image/jpeg',.8));URL.revokeObjectURL(img.src)};img.onerror=()=>toast('Please choose an image file.');img.src=URL.createObjectURL(f)}
+function redeem(id){const u=me(),r=db.rewards.find(x=>x.id===id);if(!u)return go('login');if(u.pts<r.cost)return toast(`You need ${r.cost-u.pts} more points.`);u.red.unshift([r.title,r.cost,today()]);award(u,-r.cost,'Redeemed (demo): '+r.title);go('rewards');toast('Redeemed. DEMO ONLY.')}
+function send(type,ids){const v=ids.map(i=>$(i).value.trim());if(v.some(x=>!x))return toast('Please fill in every field.');if(!v.some(x=>/^\S+@\S+\.\S+$/.test(x)))return toast('Enter a valid email.');db.messages.unshift([type,v]);save();ids.forEach(i=>$(i).value='');toast('Saved in this demo browser. It is not emailed.')}
+async function adminLogin(){const p=$('ap').value;if(p.length<6)return toast('Use 6 or more characters.');const h=await hash(p);if(!db.admin){db.admin=h;save()}if(h!==db.admin)return toast('Wrong passcode.');isAdmin=true;go('admin')}
+function adjust(i,n){const u=db.users[i];award(u,Math.max(n,-u.pts),'Admin adjustment');go('admin')}
+function remove(list,id){db[list]=db[list].filter(x=>x.id!==id);save();go('admin');toast('Removed')}
+function edit(id){const g=db.games.find(x=>x.id===id);$('gid').value=id;$('gt').value=g.title;$('gc').value=g.cat;$('gd').value=g.desc;$('gi').value=g.icon;$('ge').value=g.engine;$('gh').textContent='Edit game';$('gh').scrollIntoView()}
+function saveGame(){const t=$('gt').value.trim(),e=$('ge').value;if(!t)return toast('Enter a title.');
+ const data={title:t,engine:e,cat:$('gc').value.trim()||ENGINES[e][2],desc:$('gd').value.trim()||ENGINES[e][3],icon:$('gi').value.trim()||ENGINES[e][1],how:ENGINES[e][4]};
+ const old=db.games.find(x=>x.id===+$('gid').value);if(old)Object.assign(old,data);else db.games.push({id:Date.now(),plays:0,best:0,...data});save();go('admin');toast('Game saved')}
+function addReward(){const t=$('rt').value.trim(),c=Math.floor(+$('rc').value);if(!t||!(c>0))return toast('Enter a name and a cost above 0.');db.rewards.push({id:Date.now(),title:t,icon:'💎',cost:c});save();go('admin')}
+function reset(b){if(b.textContent!=='Tap again to erase'){b.textContent='Tap again to erase';return}db=fresh();save();isAdmin=false;go('home')}
+
+/* ===== GAMES ===== */
+let G;
+function stop(){timers.forEach(t=>{clearInterval(t);clearTimeout(t)});timers=[];if(keyHandler)removeEventListener('keydown',keyHandler);keyHandler=null}
+function close_(){stop();G=null;$('modal').style.display='none';go(page)}
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const every=(f,ms)=>timers.push(setInterval(f,ms));
+function play(id){stop();G=db.games.find(x=>x.id===id);$('modal').style.display='block';
+ $('box').innerHTML=`<h2>${esc(G.title)}</h2><div class="spin"></div><p>Opening the castle gates...</p>${btn('Close','close_()','alt')}`;
+ later(()=>{$('box').innerHTML=`<h2>${esc(G.title)}</h2><p>${esc(G.how)}</p><p class="stat" id="info"></p><div id="stage"></div>${btn('Restart',`play(${id})`)}${btn('Close','close_()','alt')}`;G.plays++;save();RUN[G.engine]($('stage'),$('info'))},900)}
+function finish(score,msg){stop();const pts=Math.max(0,Math.min(100,score)),u=me();G.best=Math.max(G.best,pts);if(u&&pts)award(u,pts,'Played '+G.title);save();
+ $('stage').innerHTML=`<h3>${msg}</h3><p>${u?`You earned ${pts} points.`:'Login before playing to collect points.'}</p>`}
+const RUN={
+tap(s,i){let n=0,t=15;s.innerHTML='<div style="position:relative;height:260px"><button id="d" class="cell" style="position:absolute;width:70px">🐉</button></div>';
+ const show=()=>i.textContent=`Hits ${n} | ${t}s`;show();
+ $('d').onclick=e=>{n++;e.target.style.left=Math.random()*75+'%';e.target.style.top=Math.random()*180+'px';show()};
+ every(()=>{t--;show();if(!t)finish(n*3,`Time is up: ${n} hits`)},1000)},
+memory(s,i){const c=['👑','💎','🗡️','🛡️','🐉','🏰'];const d=[...c,...c].sort(()=>Math.random()-.5);let open=[],done=0,moves=0;
+ s.innerHTML=`<div class="board" style="grid-template-columns:repeat(4,1fr)">${d.map(()=>'<button class="cell">?</button>').join('')}</div>`;
+ [...s.querySelectorAll('.cell')].forEach((b,k)=>b.onclick=()=>{if(open.length>1||b.textContent!=='?')return;b.textContent=d[k];open.push([b,d[k]]);if(open.length<2)return;moves++;i.textContent='Moves '+moves;
+  if(open[0][1]===open[1][1]){open=[];if(++done===6)later(()=>finish(Math.max(20,110-moves*5),'All pairs found!'),400)}else later(()=>{open.forEach(o=>o[0].textContent='?');open=[]},700)})},
+ttt(s,i){const b=Array(9).fill('');let over=false;const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ const win=p=>L.some(l=>l.every(k=>b[k]===p));
+ const end=(n,m)=>{over=true;i.textContent=m;later(()=>finish(n,m),900)};
+ const draw=()=>{s.innerHTML=`<div class="board" style="grid-template-columns:repeat(3,1fr)">${b.map(v=>`<button class="cell">${v}</button>`).join('')}</div>`;
+  [...s.querySelectorAll('.cell')].forEach((c,k)=>c.onclick=()=>{if(over||b[k])return;b[k]='⚔️';draw();if(win('⚔️'))return end(60,'You win!');
+   const free=b.map((v,x)=>v?-1:x).filter(x=>x>=0);if(!free.length)return end(20,'Draw');
+   const find=p=>free.find(x=>{b[x]=p;const w=win(p);b[x]='';return w});
+   let m=find('🛡️');if(m===undefined&&Math.random()<.75)m=find('⚔️');if(m===undefined)m=free[Math.random()*free.length|0];
+   b[m]='🛡️';draw();if(win('🛡️'))end(5,'The computer wins')})};draw()},
+snake(s,i){s.innerHTML=`<canvas width="300" height="300"></canvas><div>${['⬅️','⬆️','⬇️','➡️'].map(a=>`<button class="btn alt">${a}</button>`).join('')}</div>`;
+ const cv=s.querySelector('canvas'),x=cv.getContext('2d'),D=[[-1,0],[0,-1],[0,1],[1,0]];let body=[[7,7]],dir=D[3],next=dir,n=0,food=[11,7];
+ const turn=k=>{const d=D[k];if(d[0]!==-dir[0]||d[1]!==-dir[1])next=d};
+ [...s.querySelectorAll('.btn')].forEach((b,k)=>b.onclick=()=>turn(k));
+ keyHandler=e=>{const k=['ArrowLeft','ArrowUp','ArrowDown','ArrowRight'].indexOf(e.key);if(k>=0){e.preventDefault();turn(k)}};addEventListener('keydown',keyHandler);
+ let sx,sy;cv.onpointerdown=e=>{sx=e.clientX;sy=e.clientY};cv.onpointerup=e=>{const a=e.clientX-sx,b=e.clientY-sy;if(Math.abs(a)+Math.abs(b)>20)turn(Math.abs(a)>Math.abs(b)?(a<0?0:3):(b<0?1:2))};
+ const draw=()=>{x.clearRect(0,0,300,300);x.fillStyle='#f2c14e';body.forEach(p=>x.fillRect(p[0]*20+1,p[1]*20+1,18,18));x.font='18px serif';x.fillText('💎',food[0]*20,food[1]*20+17);i.textContent='Gems '+n};draw();
+ every(()=>{dir=next;const h=[body[0][0]+dir[0],body[0][1]+dir[1]];
+  if(h.some(v=>v<0||v>14)||body.some(p=>p+''===h+''))return finish(n*10,`Game over: ${n} gems`);
+  body.unshift(h);if(h+''===food+''){n++;do food=[Math.random()*15|0,Math.random()*15|0];while(body.some(p=>p+''===food+''))}else body.pop();draw()},190)},
+math(s,i){let n=0,t=30,ans;const show=()=>i.textContent=`Score ${n} | ${t}s`;
+ const ask=()=>{const a=2+Math.random()*12|0,b=2+Math.random()*12|0;ans=a+b;const o=[ans,ans+1,ans-2,ans+3].sort(()=>Math.random()-.5);
+  s.innerHTML=`<h3>${a} + ${b} = ?</h3>${o.map(v=>`<button class="btn alt">${v}</button>`).join('')}`;
+  s.querySelectorAll('button').forEach(q=>q.onclick=()=>{if(+q.textContent===ans)n++;else toast('Wrong answer');show();ask()})};
+ show();ask();every(()=>{t--;show();if(!t)finish(n*5,`Time is up: ${n} correct`)},1000)}
+};
+
+$('foot').innerHTML=[['home','Home'],['games','Games'],['rewards','Rewards'],['about','About Us'],['partners','Contact Us']].map(l=>`<button onclick="go('${l[0]}')">${l[1]}</button>`).join('');
+$('social').innerHTML=Object.entries(CONFIG.social).map(([n,url])=>url?`<a class="btn alt" style="display:inline-block;text-decoration:none" href="${esc(url)}" target="_blank" rel="noopener">${n}</a>`:btn(n,"toast('Link coming soon')",'alt')).join('');
+go('home');
+</script>
+<script>
+/* ===== सबको दिखने वाले आपके गेम: यहाँ जोड़ें ===== */
+const MY_GAMES=[
+ // {title:"मेरा गेम",icon:"🎮",desc:"मज़ेदार गेम",src:"https://..."},
+];
+db.games=db.games.filter(g=>!g.shared).concat(MY_GAMES.map((g,i)=>({id:9000+i,engine:'custom',cat:'My Games',how:'खेलिए और मज़े कीजिए',plays:0,best:0,icon:'🎮',desc:'',...g,shared:true})));
+let editId=0;
+RUN.custom=s=>{const f=document.createElement('iframe'),u=G.src.startsWith('https://');
+ f.setAttribute('sandbox',u?'allow-scripts allow-same-origin allow-pointer-lock':'allow-scripts allow-pointer-lock');
+ f.style.cssText='width:100%;height:60vh;border:2px solid var(--gold);background:#fff';f.title=G.title;
+ if(u)f.src=G.src;else f.srcdoc=G.src;s.appendChild(f)};
+const own=()=>db.games.filter(g=>g.engine==='custom'&&!g.shared);
+PAGES.mine=()=>{const g=own().find(x=>x.id===editId)||{};return `<h2>मेरा गेम ${g.id?'एडिट करें':'जोड़ें'}</h2><div class="card">
+ <input id="mt" placeholder="गेम का नाम" value="${esc(g.title||'')}"><input id="mi" placeholder="इमोजी" value="${esc(g.icon||'🎮')}"><input id="md" placeholder="गेम के बारे में" value="${esc(g.desc||'')}">
+ <textarea id="ms" rows="8" placeholder="गेम का https:// लिंक या पूरा HTML कोड">${esc(g.src||'')}</textarea>${btn('सेव करें','saveMine()')}</div>
+ <h2>मेरे गेम</h2>${table(own().map(x=>[esc(x.title),btn('▶',`play(${x.id})`)+btn('एडिट',`editId=${x.id};go('mine')`,'alt')+btn('हटाएँ',`delMine(this,${x.id})`,'alt')]))}
+ <p class="tag">ये गेम सिर्फ़ इसी फ़ोन में दिखते हैं। सबको दिखाने के लिए index.html की MY_GAMES सूची में जोड़ें।</p>`};
+function saveMine(){const t=$('mt').value.trim(),src=$('ms').value.trim();if(!t||!(src.startsWith('https://')||src.startsWith('<')))return toast('नाम और https लिंक या HTML कोड डालें');
+ const d={title:t,src,icon:$('mi').value.trim()||'🎮',desc:$('md').value.trim()},o=own().find(x=>x.id===editId);
+ if(o)Object.assign(o,d);else db.games.push({id:Date.now(),engine:'custom',cat:'My Games',how:'खेलिए और मज़े कीजिए',plays:0,best:0,...d});editId=0;save();go('mine');toast('गेम सेव हो गया')}
+function delMine(b,id){if(b.textContent!=='पक्का?'){b.textContent='पक्का?';return}db.games=db.games.filter(x=>x.id!==id);if(editId===id)editId=0;save();go('mine')}
+const acc=PAGES.account;PAGES.account=()=>acc()+(me()?`<h2>मेरे गेम (${own().length})</h2>${gameCards(own())}${btn('+ गेम जोड़ें',"go('mine')")}`:'');
+let prompt_;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e});
+function install(){if(prompt_){prompt_.prompt();prompt_=null}else toast('Chrome के ⋮ मेनू में "Add to Home screen" या "Install app" दबाएँ')}
+const go0=go;go=p=>{go0(p);$('nav').insertAdjacentHTML('beforeend',`<button onclick="go('mine')">मेरा गेम</button><button onclick="install()">📲 ऐप इंस्टॉल</button>`)};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+go('home');
+</script>
+<style>
+.portal{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}
+.side{display:flex;flex-direction:column;gap:2px;align-self:start}
+.side button{background:none;border:0;border-radius:8px;color:var(--text);font:inherit;font-size:.8rem;text-align:left;padding:8px 4px;cursor:pointer}
+.side button.on{background:var(--card);color:var(--gold)}
+.tiles{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));align-content:start}
+.tile{aspect-ratio:4/3;border:1px solid #4c2b80;border-radius:12px;color:#fff;font:700 .75rem Nunito,system-ui,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;overflow:hidden}
+.tile b{font-size:2.3rem;line-height:1.2}
+.tile:hover{border-color:var(--gold)}
+#modal.room{background:var(--bg);padding:env(safe-area-inset-top,0px) 8px env(safe-area-inset-bottom,0px)}
+#modal.room #box{max-width:900px;min-height:100%;border:0}
+#modal.room iframe{height:72vh!important}
+@media(min-width:760px){.portal{grid-template-columns:180px minmax(0,1fr)}.tiles{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
+</style>
+<script>
+let side='all';
+const hue=g=>(g.id*67)%360;
+const tile=g=>`<button class="tile" style="background:linear-gradient(160deg,hsl(${hue(g)},60%,38%),#160d29)" onclick="play(${g.id})"><b>${esc(g.icon)}</b>${esc(g.title)}</button>`;
+function pickSide(i){side=['all','new','hot','mine'][i]||[...new Set(db.games.map(g=>g.cat))][i-4];go('home')}
+PAGES.home=()=>{const cats=[...new Set(db.games.map(g=>g.cat))];
+ const menu=[['all','🏠 होम'],['new','✨ नए'],['hot','🔥 हॉट'],['mine','👑 मेरे'],...cats.map(c=>[c,'🎲 '+esc(c)])];
+ let l=[...db.games];if(side==='new')l.reverse();else if(side==='hot')l.sort((a,b)=>b.plays-a.plays);else if(side==='mine')l=l.filter(g=>g.engine==='custom');else if(side!=='all')l=l.filter(g=>g.cat===side);
+ return `<div class="portal"><aside class="side">${menu.map((m,i)=>`<button class="${side===m[0]?'on':''}" onclick="pickSide(${i})">${m[1]}</button>`).join('')}</aside>
+ <div class="tiles">${l.map(tile).join('')}<button class="tile" style="background:var(--card)" onclick="editId=0;go('mine')"><b>＋</b>नया चैम्बर</button></div></div>`};
+const play0=play;let inRoom=false;
+play=id=>{play0(id);$('modal').classList.add('room');$('modal').scrollTop=0;
+ $('box').insertAdjacentHTML('afterbegin',`<p class="tag">${esc(G.icon)} ${esc(G.title)} का चैम्बर</p>`);
+ if(!inRoom){history.pushState({room:1},'');inRoom=true}};
+const close0=close_;
+const leave=()=>{inRoom=false;$('modal').classList.remove('room');close0()};
+close_=()=>{if(inRoom)history.back();else leave()};
+addEventListener('popstate',()=>{if(inRoom)leave()});
+go('home');
+</script>
+<script>
+/* ===== रिडीम कोड: यहाँ बदलें या नए जोड़ें (कोड: पॉइंट) ===== */
+const CODES={"ROYAL100":100,"RAJPUT50":50};
+const rew=PAGES.rewards;
+PAGES.rewards=()=>`<h2>रिडीम कोड</h2><div class="card"><input id="code" placeholder="अपना कोड डालें" maxlength="30">${btn('कोड लगाएँ','useCode()')}</div>`+rew();
+function useCode(){const u=me(),c=$('code').value.trim().toUpperCase();
+ if(!u){toast('पहले लॉगिन करें');return go('login')}
+ if(!Object.hasOwn(CODES,c))return toast('यह कोड गलत है');
+ u.codes=u.codes||[];if(u.codes.includes(c))return toast('यह कोड आप ले चुके हैं');
+ u.codes.push(c);award(u,CODES[c],'Redeem code: '+c);go('rewards');toast('+'+CODES[c]+' पॉइंट मिले')}
+</script>
+<script>
+/* ===== आने वाले इनाम (अभी चालू नहीं) ===== */
+const SOON=[['💸','UPI पेमेंट'],['▶️','Google Play रिडीम कोड'],['⭐','Play Points']];
+const rew2=PAGES.rewards;
+PAGES.rewards=()=>rew2()+`<h2>आने वाले इनाम</h2><div class="grid">${SOON.map(s=>`<div class="card"><div class="thumb">${s[0]}</div><h3>${s[1]}</h3><p class="tag">जल्द आ रहा है। अभी कोई भुगतान या असली कोड नहीं मिलता।</p></div>`).join('')}</div>`;
+</script>
+</body>
+</html>
